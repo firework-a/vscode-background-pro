@@ -1,0 +1,570 @@
+{
+  "name": "vsc-background-pro",
+  "displayName": "Background Pro",
+  "description": "Modern, powerful background customization for VS Code with video, blur, and animation support",
+  "version": "0.1.0",
+  "publisher": "firework-a",
+  "author": {
+    "name": "firework-a"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/firework-a/vscode-background-pro.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "packageManager": "pnpm@11.13.1",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "pnpm run build",
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "oxlint src",
+    "format": "oxfmt --write \"src/**/*.ts\"",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "oxfmt": "^0.59.0",
+    "oxlint": "^1.74.0",
+    "typescript": "^5.3.2"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "backgroundPro.enable",
+        "title": "Background Pro: Enable"
+      },
+      {
+        "command": "backgroundPro.disable",
+        "title": "Background Pro: Disable"
+      },
+      {
+        "command": "backgroundPro.openSettings",
+        "title": "Background Pro: Open Settings"
+      },
+      {
+        "command": "backgroundPro.randomBackground",
+        "title": "Background Pro: Random Background"
+      },
+      {
+        "command": "backgroundPro.restoreDefaults",
+        "title": "Background Pro: Restore Defaults"
+      }
+    ],
+    "configuration": {
+      "title": "Background Pro",
+      "properties": {
+        "backgroundPro.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable background extension"
+        },
+        "backgroundPro.global": {
+          "type": "object",
+          "default": {
+            "opacity": 0.15,
+            "blur": 0,
+            "brightness": 100,
+            "contrast": 100,
+            "saturate": 100
+          },
+          "properties": {
+            "opacity": {
+              "type": "number",
+              "default": 0.15,
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Global opacity (0-1)"
+            },
+            "blur": {
+              "type": "number",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 20,
+              "description": "Global blur effect (0-20px)"
+            },
+            "brightness": {
+              "type": "number",
+              "default": 100,
+              "minimum": 0,
+              "maximum": 200,
+              "description": "Global brightness (0-200%)"
+            },
+            "contrast": {
+              "type": "number",
+              "default": 100,
+              "minimum": 0,
+              "maximum": 200,
+              "description": "Global contrast (0-200%)"
+            },
+            "saturate": {
+              "type": "number",
+              "default": 100,
+              "minimum": 0,
+              "maximum": 200,
+              "description": "Global saturation (0-200%)"
+            }
+          }
+        },
+        "backgroundPro.images": {
+          "type": "object",
+          "default": {
+            "editor": [],
+            "sidebar": [],
+            "panel": [],
+            "auxiliarybar": [],
+            "fullscreen": []
+          },
+          "properties": {
+            "editor": {
+              "type": "array",
+              "default": [],
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Image or video URL/path"
+                      },
+                      "useAs": {
+                        "type": "string",
+                        "enum": [
+                          "background",
+                          "gif",
+                          "video"
+                        ],
+                        "default": "background",
+                        "description": "How to use this media: 'background' for static images, 'gif' for animated images, 'video' for video files"
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Per-image opacity override (0-1)"
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain",
+                          "auto",
+                          "fill"
+                        ],
+                        "description": "Background size override"
+                      },
+                      "position": {
+                        "type": "string",
+                        "description": "Background position override (e.g. 'center', 'top left')"
+                      },
+                      "repeat": {
+                        "type": "string",
+                        "enum": [
+                          "no-repeat",
+                          "repeat",
+                          "repeat-x",
+                          "repeat-y",
+                          "round",
+                          "space"
+                        ],
+                        "description": "Background repeat override"
+                      },
+                      "interval": {
+                        "type": "number",
+                        "minimum": 1,
+                        "description": "Per-image display duration in seconds (overrides shuffleInterval)"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ]
+              },
+              "description": "Editor background images"
+            },
+            "sidebar": {
+              "type": "array",
+              "default": [],
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Image or video URL/path"
+                      },
+                      "useAs": {
+                        "type": "string",
+                        "enum": [
+                          "background",
+                          "gif",
+                          "video"
+                        ],
+                        "default": "background",
+                        "description": "How to use this media"
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Per-image opacity override (0-1)"
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain",
+                          "auto",
+                          "fill"
+                        ],
+                        "description": "Background size override"
+                      },
+                      "position": {
+                        "type": "string",
+                        "description": "Background position override"
+                      },
+                      "repeat": {
+                        "type": "string",
+                        "enum": [
+                          "no-repeat",
+                          "repeat",
+                          "repeat-x",
+                          "repeat-y",
+                          "round",
+                          "space"
+                        ],
+                        "description": "Background repeat override"
+                      },
+                      "interval": {
+                        "type": "number",
+                        "minimum": 1,
+                        "description": "Per-image display duration in seconds"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ]
+              },
+              "description": "Sidebar background images"
+            },
+            "panel": {
+              "type": "array",
+              "default": [],
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Image or video URL/path"
+                      },
+                      "useAs": {
+                        "type": "string",
+                        "enum": [
+                          "background",
+                          "gif",
+                          "video"
+                        ],
+                        "default": "background",
+                        "description": "How to use this media"
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Per-image opacity override (0-1)"
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain",
+                          "auto",
+                          "fill"
+                        ],
+                        "description": "Background size override"
+                      },
+                      "position": {
+                        "type": "string",
+                        "description": "Background position override"
+                      },
+                      "repeat": {
+                        "type": "string",
+                        "enum": [
+                          "no-repeat",
+                          "repeat",
+                          "repeat-x",
+                          "repeat-y",
+                          "round",
+                          "space"
+                        ],
+                        "description": "Background repeat override"
+                      },
+                      "interval": {
+                        "type": "number",
+                        "minimum": 1,
+                        "description": "Per-image display duration in seconds"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ]
+              },
+              "description": "Panel background images"
+            },
+            "auxiliarybar": {
+              "type": "array",
+              "default": [],
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Image or video URL/path"
+                      },
+                      "useAs": {
+                        "type": "string",
+                        "enum": [
+                          "background",
+                          "gif",
+                          "video"
+                        ],
+                        "default": "background",
+                        "description": "How to use this media"
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Per-image opacity override (0-1)"
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain",
+                          "auto",
+                          "fill"
+                        ],
+                        "description": "Background size override"
+                      },
+                      "position": {
+                        "type": "string",
+                        "description": "Background position override"
+                      },
+                      "repeat": {
+                        "type": "string",
+                        "enum": [
+                          "no-repeat",
+                          "repeat",
+                          "repeat-x",
+                          "repeat-y",
+                          "round",
+                          "space"
+                        ],
+                        "description": "Background repeat override"
+                      },
+                      "interval": {
+                        "type": "number",
+                        "minimum": 1,
+                        "description": "Per-image display duration in seconds"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ]
+              },
+              "description": "Auxiliary bar background images"
+            },
+            "fullscreen": {
+              "type": "array",
+              "default": [],
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Image or video URL/path"
+                      },
+                      "useAs": {
+                        "type": "string",
+                        "enum": [
+                          "background",
+                          "gif",
+                          "video"
+                        ],
+                        "default": "background",
+                        "description": "How to use this media"
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1,
+                        "description": "Per-image opacity override (0-1)"
+                      },
+                      "size": {
+                        "type": "string",
+                        "enum": [
+                          "cover",
+                          "contain",
+                          "auto",
+                          "fill"
+                        ],
+                        "description": "Background size override"
+                      },
+                      "position": {
+                        "type": "string",
+                        "description": "Background position override"
+                      },
+                      "repeat": {
+                        "type": "string",
+                        "enum": [
+                          "no-repeat",
+                          "repeat",
+                          "repeat-x",
+                          "repeat-y",
+                          "round",
+                          "space"
+                        ],
+                        "description": "Background repeat override"
+                      },
+                      "interval": {
+                        "type": "number",
+                        "minimum": 1,
+                        "description": "Per-image display duration in seconds"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ]
+              },
+              "description": "Fullscreen background images"
+            }
+          }
+        },
+        "backgroundPro.behavior": {
+          "type": "object",
+          "default": {
+            "shuffle": false,
+            "shuffleInterval": 60,
+            "shuffleOnStart": true,
+            "fitMode": "cover"
+          },
+          "properties": {
+            "shuffle": {
+              "type": "boolean",
+              "default": false,
+              "description": "Enable random shuffle on interval"
+            },
+            "shuffleInterval": {
+              "type": "number",
+              "default": 60,
+              "minimum": 10,
+              "description": "Shuffle interval in seconds"
+            },
+            "shuffleOnStart": {
+              "type": "boolean",
+              "default": true,
+              "description": "Shuffle on VS Code start"
+            },
+            "fitMode": {
+              "type": "string",
+              "default": "cover",
+              "enum": [
+                "cover",
+                "contain",
+                "auto",
+                "fill"
+              ],
+              "description": "Default image fit mode"
+            }
+          }
+        },
+        "backgroundPro.effects": {
+          "type": "object",
+          "default": {
+            "grayscale": 0,
+            "sepia": 0,
+            "hueRotate": 0,
+            "invert": 0
+          },
+          "properties": {
+            "grayscale": {
+              "type": "number",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Grayscale effect (0-100%)"
+            },
+            "sepia": {
+              "type": "number",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Sepia effect (0-100%)"
+            },
+            "hueRotate": {
+              "type": "number",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "description": "Hue rotation (0-360deg)"
+            },
+            "invert": {
+              "type": "number",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Invert effect (0-100%)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

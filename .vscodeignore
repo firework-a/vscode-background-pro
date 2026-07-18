@@ -1,0 +1,12 @@
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+tsconfig.json
+.oxlintrc.json
+.oxfmtrc.json
+**/*.map
+**/*.ts
+node_modules/**
+.vscode/**
+pnpm-lock.yaml

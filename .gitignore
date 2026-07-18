@@ -1,0 +1,26 @@
+# 编译输出
+out/
+
+# 依赖目录
+node_modules/
+
+# 打包产物
+*.vsix
+
+# VS Code 测试
+.vscode-test/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 包管理器锁文件
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# 开发工具目录
+.codely-cli/
+.mimocode/
+.spec-workflow/
+.zcode/
