@@ -255,15 +255,24 @@ export class BackgroundManager implements vscode.Disposable {
     }
 
     private getWorkbenchPath(): WorkbenchInfo | null {
-        const appRoot = (vscode as any).appRoot;
-        if (!appRoot) {
+        // Use require.main?.filename for more reliable path detection (like vscode-background)
+        const mainFilename = require.main?.filename;
+        const vscodeAppRoot = (vscode as any).appRoot;
+        const base = mainFilename?.length
+            ? path.dirname(mainFilename)
+            : vscodeAppRoot
+                ? path.join(vscodeAppRoot, 'out')
+                : null;
+
+        if (!base) {
             return null;
         }
 
-        // Try HTML workbench files first (modern VS Code)
+        // HTML workbench files (desktop)
+        // electron-browser for older VS Code, electron-sandbox for newer versions
         const htmlPaths = [
-            path.join(appRoot, 'out', 'vs', 'code', 'electron-sandbox', 'workbench', 'workbench.html'),
-            path.join(appRoot, 'out', 'vs', 'workbench', 'workbench.html')
+            path.join(base, 'vs', 'code', 'electron-browser', 'workbench', 'workbench.html'),
+            path.join(base, 'vs', 'code', 'electron-sandbox', 'workbench', 'workbench.html')
         ];
 
         for (const p of htmlPaths) {
@@ -272,10 +281,10 @@ export class BackgroundManager implements vscode.Disposable {
             }
         }
 
-        // Fall back to JS bundle files (append code directly with JS comment markers)
+        // JS bundle files (fallback)
         const jsPaths = [
-            path.join(appRoot, 'out', 'vs', 'workbench', 'workbench.desktop.main.js'),
-            path.join(appRoot, 'out', 'vs', 'workbench', 'workbench.main.js')
+            path.join(base, 'vs', 'workbench', 'workbench.desktop.main.js'),
+            path.join(base, 'vs', 'workbench', 'workbench.main.js')
         ];
 
         for (const p of jsPaths) {

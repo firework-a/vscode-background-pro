@@ -1,20 +1,45 @@
-# Background Pro
+<p align="center">
+  <img src="../public/logo.png" alt="Background Pro" width="128">
+</p>
 
-> English | [中文](../README.md)
+<h1 align="center">Background Pro</h1>
 
-Modern, powerful background customization extension for VS Code.
+<p align="center">
+  Modern, powerful background customization plugin for VS Code
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-blue?logo=visual-studio-code" alt="VS Code 1.85+">
+  <img src="https://img.shields.io/badge/TypeScript-5.3-blue?logo=typescript" alt="TypeScript">
+  <img src="https://img.shields.io/badge/pnpm-8%2B-orange?logo=pnpm" alt="pnpm">
+  <a href="../LICENSE">
+    <img src="https://img.shields.io/github/license/firework-a/vscode-background-pro" alt="License">
+  </a>
+</p>
+
+<p align="center">
+  English | <a href="../README.md">中文</a>
+</p>
+
+---
 
 ## Features
 
-- **Multiple Background Areas**: Editor, Sidebar, Panel, Auxiliary Bar, Fullscreen
-- **Image Effects**: Opacity, Blur, Brightness, Contrast, Saturation
-- **Advanced Filters**: Grayscale, Sepia, Hue Rotate, Invert
-- **Auto Shuffle**: Automatically rotate backgrounds on interval
-- **Dark/Light Theme**: Automatic theme detection
-- **Modern UI**: Clean status bar integration
-- **Easy Configuration**: Full settings UI support
+- **Multiple Background Areas** — Editor, Sidebar, Panel, Auxiliary Bar, Fullscreen
+- **Image Effects** — Opacity, Blur, Brightness, Contrast, Saturation
+- **Advanced Filters** — Grayscale, Sepia, Hue Rotate, Invert
+- **Auto Shuffle** — Automatically rotate backgrounds on interval
+- **Dark/Light Theme** — Automatic theme detection
+- **Modern UI** — Clean status bar integration
+- **Easy Configuration** — Full settings UI support
 
 ## Installation
+
+### From Marketplace
+
+Search for **Background Pro** in the VS Code Extension Marketplace and click Install.
+
+### Manual Installation
 
 ```bash
 pnpm install
@@ -22,11 +47,16 @@ pnpm run build
 pnpm run package
 ```
 
-Then install the `.vsix` file in VS Code.
+Then install the generated `.vsix` file in VS Code.
+
+## Quick Start
+
+1. Install the extension
+2. Open VS Code Settings and search for "Background Pro"
+3. Add image URLs to `backgroundPro.images.editor`
+4. Background takes effect immediately
 
 ## Configuration
-
-Open VS Code Settings and search for "Background Pro":
 
 ```json
 {
@@ -67,6 +97,8 @@ Open VS Code Settings and search for "Background Pro":
 }
 ```
 
+See [documentation](./index.md) for detailed configuration.
+
 ## Commands
 
 | Command | Description |
@@ -80,16 +112,31 @@ Open VS Code Settings and search for "Background Pro":
 ## Development
 
 ```bash
+# Clone
+git clone https://github.com/firework-a/vscode-background-pro.git
+cd vscode-background-pro
+
+# Install dependencies
 pnpm install
+
+# Start development
 pnpm run watch
+
+# Build
 pnpm run build
+
+# Package
 pnpm run package
 ```
 
 ## Documentation
 
-See [docs](./) directory for detailed documentation.
+- [Overview](./index.md) — Features, configuration, FAQ
+- [Development Guide](./en/DEVELOPMENT.md) — Project structure, core modules, workflow
+- [Contributing Guide](./en/CONTRIBUTING.md) — How to report issues, submit code
+- [Changelog](./en/CHANGELOG.md) — Version history
+- [Comparison](./en/COMPARISON.md) — vs vscode-background
 
 ## License
 
-MIT
+[MIT](../LICENSE)
