@@ -255,14 +255,9 @@ export class BackgroundManager implements vscode.Disposable {
     }
 
     private getWorkbenchPath(): WorkbenchInfo | null {
-        // Use require.main?.filename for more reliable path detection (like vscode-background)
-        const mainFilename = require.main?.filename;
-        const vscodeAppRoot = (vscode as any).appRoot;
-        const base = mainFilename?.length
-            ? path.dirname(mainFilename)
-            : vscodeAppRoot
-                ? path.join(vscodeAppRoot, 'out')
-                : null;
+        const base = vscode.env.appRoot
+            ? path.join(vscode.env.appRoot, 'out')
+            : null;
 
         if (!base) {
             return null;

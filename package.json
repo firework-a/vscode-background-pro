@@ -3,7 +3,7 @@
   "displayName": "Background Pro",
   "description": "Modern, powerful background customization for VS Code with video, blur, and animation support",
   "icon": "public/logo.png",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "firework-a",
   "author": {
     "name": "firework-a"
