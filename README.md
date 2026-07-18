@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.3-green" alt="Version">
   <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-blue?logo=visual-studio-code" alt="VS Code 1.85+">
   <img src="https://img.shields.io/badge/TypeScript-5.3-blue?logo=typescript" alt="TypeScript">
   <img src="https://img.shields.io/badge/pnpm-8%2B-orange?logo=pnpm" alt="pnpm">
